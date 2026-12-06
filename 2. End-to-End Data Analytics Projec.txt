@@ -1,0 +1,2950 @@
+1. End-to-End Data Analytics Project.
+
+Netflix Dummy Data Project using Excel, Power BI, SQL and Python.
+
+Step 1: Project Introduction
+
+At the beginning of the video, explain:
+
+"Today, we are going to build a complete Netflix Data Analytics Project. We have unclean dummy data related to customer viewing activity and subscription details. We will clean the data using Python Pandas, analyze it using SQL, and create an interactive dashboard in Power BI."
+
+Project Objective
+
+The objective is to help management answer the following business questions:
+
+1. How many customers does Netflix have?
+2. Which subscription plan is the most popular?
+3. Which countries have the highest number of customers?
+4. How many hours of content are customers watching?
+5. Which genre is the most popular?
+6. Which device is used the most for streaming?
+7. Which subscription plan generates the highest revenue?
+8. How many customers are active versus cancelled?
+9. How is overall customer engagement?
+10. Who are the high-value customers?
+
+___________________________________________________________________________________________________________________________________________________________________________________________
+
+phase  1: Setup & Context (1,2,3)
+
+Complete Video Structure 
+Tumhari entire video series/long video ka flow: 
+
+01. Project Introduction 
+↓ 
+02. Business Problem 
+↓ 
+03. Excel Raw Data 
+
+Phase 2A: Python workshop ingestion (4,5,6)
+_________________________________________________
+ 
+04. Python Setup 
+        ↓ 
+05. Load Dataset 
+        ↓ 
+06. Data Exploration 
+
+Phase 2B: The Cleaning Filter (7,8,9,10)
+_________________________________________________        
+
+07. Missing Values 
+        ↓ 
+08. Duplicate Removal 
+        ↓ 
+09. Dirty Values 
+        ↓ 
+10. Text Cleaning 
+
+Phase 2C: The Cleaning Filter (11,12,13,14)
+________________________________________________
+ 
+11. Numeric Cleaning 
+        ↓ 
+12. Date Cleaning 
+        ↓ 
+13. Invalid Values 
+        ↓ 
+14. Missing Value Treatment 
+
+Phase 2D: Transformation & Export (15,16,17)
+__________________________________________________
+
+15. Feature Engineering 
+        ↓ 
+16. Final Data Validation 
+        ↓ 
+17. Clean Excel Export 
+
+Phase  3: The SQL Engine (18,19,20)
+____________________________________________________
+ 
+18. MySQL Import 
+        ↓ 
+19. SQL Queries 
+        ↓ 
+20. Business Analysis 
+
+Phase 4A: The Power BI Showcase (21,22,23)
+______________________________________________________
+
+21. Power BI Import 
+        ↓ 
+22. DAX Measures 
+        ↓ 
+23. Dashboard Design 
+
+Phase 4B: The Peak (24,25,26)
+_____________________________________________________
+
+24. Slicers 
+        ↓ 
+25. Insights 
+        ↓ 
+26. Final Conclusion
+___________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 2 — Understand the Raw Data in Excel
+First, open the file:
+
+Netflix_Unclean_Project.xlsx
+
+Tell the students:
+
+"Before starting the data cleaning process, we need to understand the raw data. We should carefully examine the dataset, identify its columns, and understand what each column represents."
+
+Explain the Columns
+
+| Column Name 		| Meaning |
+|---	      		|---	  |
+| Customer_ID 		| Unique identifier for each customer |
+| Customer_Name 	| Customer's name |
+| Age 			| Customer's age |
+| Title 		| Name of the movie or TV show watched |
+| Content_Type 		| Type of content (Movie / TV Show) |
+| Genre 		| Genre of the content |
+| Country 		| Customer's country |
+| Subscription_Plan 	| Subscription plan (Basic / Standard / Premium) |
+| Device 		| Device used for watching content |
+| Payment_Method 	| Customer's payment method |
+| Account_Status 	| Account status (Active / Cancelled / Paused) |
+| Join_Date 		| Date when the customer joined Netflix |
+| Last_Watch_Date 	| Date of the customer's last activity |
+| Watch_Hours 		| Total hours of content watched |
+| Monthly_Fee 		| Monthly subscription fee |
+| Movies_Watched 	| Number of movies watched |
+| Episodes_Watched 	| Number of TV episodes watched |
+| Avg_Rating 		| Average content rating given by the customer |
+| Monthly_Sessions 	| Number of streaming sessions per month |
+| Download_Count 	| Number of content downloads |
+
+____________________________________________________________________________________________________________________________________
+
+STEP 3 — Set Up the Python Environment
+
+First, open any one of the following Python environments:
+
+- Jupyter Notebook
+- Visual Studio Code (VS Code)
+- Google Colab
+
+For this project, we will use Python to clean, process, and analyze the Netflix dataset.
+
+Import Required Libraries
+
+Run the following code:
+import pandas as pd
+import numpy as np
+
+Explain the Libraries
+
+Library	Purpose
+
+Pandas (pd)	Used for data manipulation, cleaning, processing, and analysis.
+NumPy (np)	Used for numerical operations and mathematical calculations.
+
+Why Are We Using These Libraries?
+
+1. Pandas
+- Read Excel and CSV files.
+- Handle missing values.
+- Remove duplicate records.
+- Clean and transform data.
+- Perform data analysis.
+
+2. NumPy
+- Perform mathematical calculations.
+- Handle numerical data.
+- Work with arrays.
+- Perform statistical operations.
+
+Step 3 Outcome
+By the end of this step, students should:
+
+1. Have a working Python environment.
+2. Successfully import Pandas and NumPy.
+3. Understand the basic purpose of both libraries.
+
+____________________________________________________________________________________________________________________________________________________________
+
+STEP 4 — Load the Excel Dataset into Python
+
+In this step, we will load the unclean Netflix dataset into Python using the Pandas library.
+
+1. Read the Excel File
+
+Run the following code:
+
+df = pd.read_excel("Netflix_Unclean_Project.xlsx")
+
+Explanation:
+
+- pd.read_excel() is a Pandas function used to read Excel files.
+- "Netflix_Unclean_Project.xlsx" is the name of our Excel file.
+- df is the variable that stores the dataset as a Pandas DataFrame.
+
+2. Check the First 5 Rows
+
+Run:
+df.head()
+
+Explanation:
+
+- Displays the first 5 rows of the dataset.
+- Helps us understand the structure and content of the data.
+
+3. Check the Last 5 Rows
+
+Run:
+df.tail()
+
+Explanation:
+
+- Displays the last 5 rows of the dataset.
+- Helps us inspect records at the end of the file.
+
+Additional Useful Commands
+
+You can also display a specific number of rows:
+df.head(10)  # First 10 
+rowsdf.tail(10)  # Last 10 rows
+
+Step 4 Outcome
+By the end of this step, students should be able to:
+
+1. Load an Excel file into Python.
+2. Understand how data is stored in a DataFrame.
+3. View the first and last records.
+4. Get a basic understanding of the dataset.
+
+________________________________________________________________________________________________________________________
+
+STEP 5 — Initial Data Exploration
+In this step, we will perform initial data exploration using Python Pandas.
+
+Explain to the students:
+
+"Before cleaning the dataset, we need to explore it properly. We will check the number of rows and columns, column names, data types, and statistical information. This will help us understand the structure and identify potential data quality issues."
+
+1. Check Dataset Shape
+Run:
+df.shape
+
+Explanation:
+
+- Returns the total number of rows and columns.
+- Rows represent records.
+- Columns represent variables or attributes.
+
+For example, if the output is (1000, 20):
+- 1,000 rows (records).
+- 20 columns (attributes).
+
+2. Check Column Names
+Run:
+df.columns
+
+Explanation:
+
+- Displays all column names in the dataset.
+- Helps us understand which variables are available.
+- Helps identify spelling mistakes or inconsistent column names.
+
+3. Check Data Types and Information
+
+Run:
+df.info()
+
+Explanation:
+This command provides:
+
+- Total number of rows.
+- Column names.
+- Number of non-null values.
+- Data types.
+- Memory usage.
+
+Identify the following column categories:
+
+Category		Netflix Project Columns
+Numeric Columns		Age, Watch_Hours, Monthly_Fee, Movies_Watched, Episodes_Watched, Avg_Rating, Monthly_Sessions, Download_Count
+Text Columns		Customer_ID, Customer_Name, Title, Content_Type, Genre, Country, Subscription_Plan, Device, Payment_Method, Account_Status
+Date Columns		Join_Date, Last_Watch_Date
+
+
+Important: Excel date columns may be imported as datetime, object, or another type depending on the source data. Check whether the date columns have been imported correctly.
+
+Also identify potentially incorrect data types, such as:
+
+- Age stored as text.
+- Monthly_Fee stored as text.
+- Join_Date stored as an object instead of datetime.
+
+4. Generate Statistical Summary
+Run:
+df.describe()
+
+Explanation:
+This command generates a statistical summary of numerical columns.
+Understand the following statistical terms:
+
+Statistical Term	Meaning
+Count			Number of non-missing values
+Mean			Average value
+Minimum			Smallest value
+Maximum			Largest value
+Standard Deviation	Measures how spread out the values are from the mean
+25% (Q1)		First quartile; 25% of values fall at or below this point
+50% (Q2)		Median; middle value
+75% (Q3)		Third quartile; 75% of values fall at or below this point
+
+Understanding Standard Deviation
+Standard deviation tells us how much the values vary from their average.
+
+- Low standard deviation: Values are closer to the mean.
+- High standard deviation: Values are more spread out.
+
+Additional Useful Command
+
+To include text and categorical columns in the statistical summary, run:
+df.describe(include='all')
+
+This can provide information such as:
+
+- Unique values.
+- Most frequent value.
+- Frequency of the most common value.
+
+Step 5 — What Should Students Identify?
+After running all the commands, ask students:
+
+1. How many rows and columns are present?
+2. What are the column names?
+3. Which columns contain numerical data?
+4. Which columns contain text data?
+5. Are the date columns stored correctly?
+6. Are there any missing values?
+7. Are there any suspicious minimum or maximum values?
+8. Are there any columns with incorrect data types?
+
+Step 5 Outcome
+By the end of this step, students should understand:
+
+- Dataset structure.
+- Column names and data types.
+- Numerical and categorical variables.
+- Missing-value patterns.
+- Statistical characteristics of numerical columns.
+- Potential data quality issues.
+
+_________________________________________________________________________________________________________________________________________________
+
+STEP 6 — Identify Missing Values
+In this step, we will identify missing or blank values in the Netflix dataset using Python Pandas.
+
+Explain to the students:
+
+"Before performing data analysis, we need to identify missing values in our dataset. Missing values can affect our analysis and business decisions. Therefore, identifying and handling them is an important part of data cleaning."
+
+1. Check Missing Values
+
+Run the following code:
+df.isnull().sum()
+
+Explanation:
+
+- isnull() identifies missing values in the dataset.
+- sum() counts the missing values in each column.
+- The output shows how many missing values are present in every column.
+
+Example Output:
+
+Column Name		Missing Values
+Customer_ID		0
+Customer_Name		5
+Age			12
+Country			8
+Subscription_Plan	3
+Watch_Hours		15
+Monthly_Fee		4
+Avg_Rating		20
+
+Note: These are illustrative values. Your actual output will depend on the dataset.
+
+2. Calculate Missing Value Percentage
+
+Run:
+(df.isnull().sum() / len(df) * 100).sort_values(ascending=False)
+
+Explanation:
+
+- df.isnull().sum() counts missing values in each column.
+- len(df) returns the total number of rows.
+- Dividing the missing count by the total rows gives the missing-value proportion.
+- Multiplying by 100 converts it into a percentage.
+- sort_values(ascending=False) sorts the columns from the highest missing percentage to the lowest.
+
+Example Output:
+
+Column Name		Missing Percentage
+Avg_Rating		2.0%
+Watch_Hours		1.5%
+Age			1.2%
+Country			0.8%
+Customer_Name		0.5%
+
+Note: These percentages are examples, not actual dataset results.
+
+3. Why Are Missing Values Important?
+
+Missing values can affect business analysis in several ways:
+Column	Possible Business Impact
+
+Customer_ID		Difficulties identifying customers
+Age			Incorrect customer demographic analysis
+Country			Inaccurate geographical analysis
+Subscription_Plan	Incorrect subscription popularity analysis
+Watch_Hours		Inaccurate customer engagement analysis
+Monthly_Fee		Incorrect revenue calculations
+Avg_Rating		Incomplete customer satisfaction analysis
+Device			Inaccurate device usage analysis
+
+
+4. What Should Students Identify?
+After executing the commands, ask students:
+
+1. Which column has the highest number of missing values?
+2. Which column has the lowest number of missing values?
+3. What percentage of values is missing in each column?
+4. Which missing values could affect revenue analysis?
+5. Which missing values could affect customer engagement analysis?
+
+Step 6 Outcome
+By the end of this step, students should be able to:
+
+- Identify missing values.
+- Calculate missing-value percentages.
+- Understand the impact of missing data.
+- Identify columns that require cleaning.
+
+_______________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 7 — Identify and Remove Duplicate Records
+In this step, we will identify duplicate records in the Netflix dataset and remove them using Python Pandas.
+
+Explain to the students:
+
+"Duplicate records are repeated entries in a dataset. They can affect business analysis by increasing customer counts, watch hours, and revenue calculations. Therefore, we need to identify and remove unnecessary duplicate records."
+
+1. Check the Number of Duplicate Records
+Run:
+df.duplicated().sum()
+
+Explanation:
+- duplicated() identifies duplicate rows.
+- sum() counts the total number of duplicate rows.
+- It considers all columns when checking for completely identical rows.
+
+2. Display Duplicate Records
+Run:
+df[df.duplicated()]
+
+Explanation:
+- Displays all duplicate rows.
+- Helps us inspect which records are repeated.
+- By default, the first occurrence is not marked as a duplicate; subsequent identical occurrences are marked True.
+
+3. Remove Duplicate Records
+Run:
+df.drop_duplicates(inplace=True)
+
+Explanation:
+- drop_duplicates() removes duplicate rows.
+- inplace=True applies the changes directly to the existing DataFrame.
+- The first occurrence of a duplicate record is retained.
+
+4. Verify Duplicate Removal
+Run:
+df.duplicated().sum()
+
+Expected Output:
+0
+
+This means there are no completely identical duplicate rows remaining.
+
+5. Additional Check — Duplicate Customer IDs
+Sometimes, two rows may have the same Customer_ID but different information.
+
+To identify them, run:
+df[df.duplicated(subset=['Customer_ID'], keep=False)]
+
+Explanation:
+- subset=['Customer_ID'] checks duplicates using only Customer_ID.
+- keep=False displays every row involved in a duplicate ID.
+Important: A Netflix customer may have multiple viewing records. Therefore, do not automatically delete records just because Customer_ID is repeated. First, understand whether each row represents a separate viewing activity or an accidental duplicate.
+
+Step 7 Outcome
+By the end of this step, students should be able to:
+
+1. Identify completely duplicated records.
+2. Display duplicate rows.
+3. Remove unnecessary duplicate records.
+4. Verify duplicate removal.
+5. Understand the difference between duplicate rows and repeated customer IDs.
+
+______________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 8 — Identify and Handle Dirty Values
+In this step, we will identify and standardize inconsistent values in the Netflix dataset.
+
+Explain to the students:
+
+"Sometimes, missing values are not represented as actual blank or NaN values. They may appear as N/A, NULL, empty strings, or spaces. Python may treat these as normal text values. Therefore, we need to convert them into a standard missing-value format."
+
+1. Understand Dirty Values
+Our dataset may contain different representations of missing values:
+
+Dirty Value		Meaning
+N/A			Value is not available
+NULL			Missing or unavailable value
+Blank ("")		Empty value
+Spaces (" ")		Value containing only spaces
+
+2. Replace Dirty Values with NaN
+Run the following code:
+df.replace(    ["N/A", "NULL", "", " "],    np.nan,    inplace=True)
+Explanation:
+- df.replace() replaces specified values in the DataFrame.
+- ["N/A", "NULL", "", " "] contains the values we want to replace.
+- np.nan represents a missing value in Python.
+- inplace=True applies the changes directly to the existing DataFrame.
+
+3. Check Missing Values Again
+
+Run:
+df.isnull().sum()
+Explanation:
+
+This command counts missing values in each column after replacing the dirty values.
+
+You may notice that the number of missing values has increased because previously hidden missing values are now recognized as NaN.
+
+4. Additional Cleaning — Handle Extra Spaces
+Sometimes, text values contain unnecessary spaces.
+
+For example:
+- " Premium "
+- " Active "
+- " India "
+
+We can remove leading and trailing spaces from text columns using:
+for col in df.select_dtypes(include='object').columns:    df[col] = df[col].str.strip()
+
+Explanation:
+- select_dtypes(include='object') selects text columns.
+- .str.strip() removes unnecessary spaces from the beginning and end of text values.
+- The cleaned values are stored back in the DataFrame.
+Note: This step standardizes text values but does not automatically convert every possible representation of missing data. Recheck missing values afterward.
+
+Step 8 Outcome
+By the end of this step, students should be able to:
+
+1. Identify different representations of missing values.
+2. Replace dirty values with NaN.
+3. Remove unnecessary spaces from text columns.
+4. Recheck missing values.
+5. Improve dataset consistency before further cleaning.
+
+Important: We are standardizing missing values, not deleting records. We will decide whether to fill or remove missing values in the upcoming steps.
+As this conversation gets longer, ChatGPT may lose track of details from earlier in the chat. Upgrade for more context in every conversation.
+Upgrade to Plus
+
+______________________________________________________________________________________________________________________________________________________________________________
+
+STEP 9 — Remove Extra Spaces from Text Columns
+In this step, we will remove unnecessary spaces from the beginning and end of text values in the Netflix dataset.
+
+Explain to the students:
+
+"Sometimes, datasets contain unnecessary spaces before or after text values. These extra spaces can create problems during data analysis, filtering, grouping, and SQL operations. Therefore, we need to remove them."
+1. Understand the Problem
+For example:
+Original Value		Cleaned Value
+"  India  "		"India"
+" Premium "		"Premium"
+" Active  "		"Active"
+"  Mobile "		"Mobile"
+
+
+2. Remove Extra Spaces Using Python
+Run the following code:
+df = df.apply(    lambda x: x.str.strip()    if x.dtype == "object"    else x)
+
+3. Explain the Code
+- df.apply() applies a function to each column.
+- lambda x represents each column being processed.
+- x.dtype == "object" checks whether the column contains object-type data, commonly used for text.
+- x.str.strip() removes leading and trailing spaces.
+- else x keeps non-text columns unchanged.
+
+4. Verify the Results
+Check a few text columns:
+df['Country'].unique()
+
+df['Subscription_Plan'].unique()
+df['Account_Status'].unique()
+
+Explanation:
+- .unique() displays the unique values in a column.
+- It helps us verify whether unnecessary spaces have been removed.
+
+Step 9 Outcome
+By the end of this step, students should be able to:
+
+1. Identify unnecessary spaces in text columns.
+2. Remove leading and trailing spaces.
+3. Standardize text values.
+4. Verify cleaned values using .unique().
+
+____________________________________________________________________________________________________________________________________________________________________________
+
+
+STEP 10 — Standardize Text Values
+In this step, we will standardize text values in selected columns of the Netflix dataset.
+
+Explain to the students:
+
+"Sometimes, the same category is written in different formats. For example, India, INDIA, and india represent the same country, but Python treats them as different text values. To maintain consistency, we will convert the text into a standard format."
+
+1. Understand the Problem
+For example:
+
+Original Values		Standardized Value
+india			India
+INDIA			India
+action			Action
+ACTION			Action
+premium			Premium
+PREMIUM			Premium
+active			Active
+ACTIVE			Active
+
+2. Standardize Text Using Python
+
+Run the following code:
+# Standardized Textdf["Country"] = df["Country"].str.title()df["Genre"] = df["Genre"].str.title()df["Subscription_Plan"] = df["Subscription_Plan"].str.title()df["Account_Status"] = df["Account_Status"].str.title()
+
+3. Explain the Code
+
+- .str.title() converts the first letter of each word into uppercase.
+- Remaining letters are converted into lowercase.
+- It helps maintain a consistent text format.
+
+Example:
+"INDIA"       → "India""action"      → "Action""PREMIUM"     → "Premium""active"      → "Active"
+
+
+4. Verify the Standardized Values
+
+Run:
+df["Country"].unique()
+
+df["Genre"].unique()
+
+df["Subscription_Plan"].unique()
+
+df["Account_Status"].unique()
+
+Explanation:
+
+.unique() displays all distinct values in a column so we can check whether the text has been standardized.
+
+Step 10 Outcome
+By the end of this step, students should be able to:
+
+1. Identify inconsistent text formats.
+2. Standardize country names.
+3. Standardize genres.
+4. Standardize subscription plans.
+5. Standardize account statuses.
+6. Verify the results using .unique().
+
+5. Check Country-Wise Counts
+Run:
+# Check countsdf["Country"].value_counts()
+
+
+Explanation:
+- df["Country"] selects the Country column.
+- .value_counts() counts the number of occurrences of each country.
+- Results are automatically sorted from highest to lowest.
+Example 	Output:
+Country		Count
+India		250
+USA		220
+UK		180
+Canada		150
+Australia	100
+
+
+Note: These are illustrative values.
+
+Important: .str.title() changes letter capitalization, but it does not correct spelling mistakes or merge different category names. For example, Sci-fi and Science Fiction will remain separate categories until we map them to a common value.
+
+___________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 11 — Convert Numeric Columns into Proper Data Types
+In this step, we will identify numerical columns and convert them into appropriate numeric data types using Python Pandas.
+
+Explain to the students:
+
+"Sometimes, numerical values are stored as text in a dataset. For example, Age or Monthly_Fee may contain numbers mixed with unwanted text characters. Before performing calculations and analysis, we need to convert these columns into proper numeric data types."
+1. Identify Numeric Columns
+First, create a list of all numerical columns.
+
+Run:
+numeric_cols = [    
+"Age",    
+"Watch_Hours",    
+"Monthly_Fee",    
+"Movies_Watched",    
+"Episodes_Watched",    
+"Avg_Rating",    
+"Monthly_Sessions",    
+"Download_Count"]
+
+Explanation:
+
+This list contains all the columns that should store numerical values.
+Column	Description
+Age			Customer age
+Watch_Hours		Total content watching hours
+Monthly_Fee		Monthly subscription fee
+Movies_Watched		Number of movies watched
+Episodes_Watched	Number of episodes watched
+Avg_Rating		Average customer rating
+Monthly_Sessions	Number of monthly streaming sessions
+Download_Count		Number of downloaded contents
+
+
+2. Convert Columns into Numeric Data Types
+Run the following code:
+for col in numeric_cols:    
+	df[col] = pd.to_numeric(        
+	df[col],        
+	errors="coerce")
+
+
+3. Explain the Code
+
+- for col in numeric_cols loops through every column in the numeric column list.
+- pd.to_numeric() converts values into numeric data types.
+- errors="coerce" converts values that cannot be interpreted as numbers into NaN.
+- df[col] stores the converted values back into the original DataFrame.
+
+4. Understand errors="coerce"
+Suppose a column contains:
+
+Original Value	Converted Value
+25		25
+30		30
+45		45
+Unknown		NaN
+ABC		NaN
+50		50
+
+Explain:
+
+"If a value cannot be converted into a number, Pandas automatically converts it into NaN instead of generating an error. This helps us handle incorrect numerical values during data cleaning."
+
+5. Display the Dataset
+
+Run:
+df
+
+This displays the updated DataFrame after converting the numerical columns.
+
+6. Verify Numeric Data Types
+
+Run:
+df[numeric_cols].dtypes
+
+This displays the data types of all converted numerical columns.
+
+7. Check Missing Values Again
+
+Run:
+df[numeric_cols].isnull().sum()
+
+This helps identify values that became missing because they contained invalid numerical data.
+Step 11 Outcome
+By the end of this step, students should be able to:
+
+1. Identify numerical columns.
+2. Convert text-based numbers into numeric data types.
+3. Understand pd.to_numeric().
+4. Understand errors="coerce".
+5. Identify invalid numerical values converted into NaN.
+
+Important: Do not fill or delete the newly created missing values immediately. We will examine and handle them in the upcoming cleaning steps.
+______________________________________________________________________________________________________________________________________________________________________________________
+
+Step 12 — Identify and Handle Invalid Age Values
+Objective: Identify unrealistic age values and filter out records that contain invalid ages.
+
+Sometimes datasets contain incorrect or unrealistic age values, such as:
+
+- -5 — Negative age.
+- 0 — Invalid age for this project's customer analysis.
+- 150 — Unrealistic age.
+- 200 — Unrealistic age.
+These values can affect demographic analysis and produce misleading results.
+
+1. Check the Age Column
+First, use the describe() function to understand the statistical summary of the Age column.
+df["Age"].describe()
+
+Explanation:
+
+- count – Total number of non-missing age values.
+- mean – Average age.
+- std – Standard deviation.
+- min – Minimum age.
+- max – Maximum age.
+- 25%, 50%, 75% – Age distribution quartiles.
+Check the minimum and maximum values to identify potentially invalid ages.
+
+2. Filter Invalid Age Values
+For this project, we will consider customers aged between 18 and 100 as valid.
+df = df[    (df["Age"] >= 18) &    (df["Age"] <= 100)]
+
+Explanation:
+
+- df["Age"] >= 18 – Keeps records where the customer's age is at least 18.
+- df["Age"] <= 100 – Keeps records where the customer's age is not more than 100.
+- & – Combines both conditions using AND.
+- df = df[...] – Updates the DataFrame by retaining only records that satisfy both conditions.
+
+Example:
+Age	Result
+-5	Removed
+0	Removed
+15	Removed
+18	Kept
+25	Kept
+65	Kept
+100	Kept
+150	Removed
+200	Removed
+
+3. Verify the Updated Age Column
+After filtering, run describe() again.
+df["Age"].describe()
+
+Check whether the minimum age is at least 18 and the maximum age is not greater than 100.
+
+Expected Outcome
+After completing this step:
+
+1. Identified invalid age values.
+2. Removed records with ages below 18 or above 100.
+3. Retained only records with valid ages according to our project rules.
+4. Improved the reliability of customer demographic analysis.
+Important Note: The age range of 18–100 is a rule we are choosing for this project, not a universal rule. Also, this filtering removes entire rows, so use it only after deciding that records outside this range should be excluded. Missing ages (NaN) will also be excluded by this filter; we can handle missing values separately if required.
+________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 13 — Identify and Handle Negative Values
+Objective: Identify and remove negative values from numerical columns where negative values are not valid.
+
+In our Netflix dataset, Watch_Hours and Monthly_Fee should not contain negative values.
+
+For example:
+- Watch_Hours = -10 → Invalid.
+- Watch_Hours = 25 → Valid.
+- Monthly_Fee = -199 → Invalid.
+- Monthly_Fee = 199 → Valid.
+Negative values can affect customer engagement and revenue analysis.
+
+1. Identify Negative Watch Hours
+First, check whether the Watch_Hours column contains negative values.
+df[df["Watch_Hours"] < 0]
+
+Explanation:
+- df["Watch_Hours"] < 0 checks for values below zero.
+- df[...] displays only the records that satisfy this condition.
+If the output is empty, there are no negative watch-hour values.
+
+2. Remove Negative Watch Hours
+df = df[df["Watch_Hours"] >= 0]
+
+Explanation:
+- df["Watch_Hours"] >= 0 keeps records with zero or positive watch hours.
+- Negative watch-hour records are removed.
+- df = updates the DataFrame.
+
+3. Remove Negative Monthly Fees
+Now, apply the same condition to the Monthly_Fee column.
+df = df[df["Monthly_Fee"] >= 0]
+
+Explanation:
+- Keeps records where the monthly fee is zero or positive.
+- Removes records with negative monthly fees.
+
+4. Verify the Results
+Check whether any negative values remain.
+df[df["Watch_Hours"] < 0]df[df["Monthly_Fee"] < 0]
+
+Both outputs should be empty if all negative values have been removed.
+Expected Outcome
+
+After completing this step:
+1. Identified negative watch-hour values.
+2. Removed records containing negative watch hours.
+3. Removed records containing negative monthly fees.
+4. Improved data quality for customer engagement and revenue analysis.
+
+Important Note: Zero watch hours and zero monthly fees are not automatically invalid. A customer may have no recorded viewing activity, and a fee of zero may represent a promotional or free subscription. Also, these filters remove entire rows, including records where the respective value is missing (NaN). Review missing values separately if you want to preserve those records.
+_________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 14 — Date Cleaning and Conversion
+Objective: Convert date columns into the proper datetime format and identify invalid date values.
+
+In our Netflix dataset, we have two important date columns:
+- Join_Date – The date when a customer joined Netflix.
+- Last_Watch_Date – The date when a customer last watched content.
+Sometimes dates are stored as text or contain incorrect formats. We need to convert them into proper datetime values before performing date-based analysis.
+
+1. Convert Join_Date into Datetime Format
+df["Join_Date"] = pd.to_datetime(    df["Join_Date"],    errors="coerce")
+
+Explanation:
+- pd.to_datetime() converts values into datetime format.
+- df["Join_Date"] selects the Join_Date column.
+- errors="coerce" converts invalid date values into NaT instead of generating an error.
+
+2. Convert Last_Watch_Date into Datetime Format
+df["Last_Watch_Date"] = pd.to_datetime(    df["Last_Watch_Date"],    errors="coerce")
+
+This converts the Last_Watch_Date column into datetime format.
+
+3. Check Missing and Invalid Dates
+After conversion, check how many missing or invalid dates exist.
+df[["Join_Date", "Last_Watch_Date"]].isnull().sum()
+
+Explanation:
+- df[[...]] selects both date columns.
+- .isnull() identifies missing values.
+- .sum() counts missing values in each column.
+
+4. Understand NaT
+NaT stands for Not a Time.
+
+It represents missing or invalid datetime values.
+
+For example:
+Original Value	After Conversion
+2025-01-15	2025-01-15
+2024-12-20	2024-12-20
+InvalidDate	NaT
+45/ABC/2025	NaT
+Blank		NaT
+
+
+Expected Outcome
+After completing this step:
+
+1. Converted Join_Date into datetime format.
+2. Converted Last_Watch_Date into datetime format.
+3. Identified missing and invalid dates.
+4. Converted invalid date values into NaT.
+Important Note: errors="coerce" automatically converts unrecognized dates into NaT. However, dates with ambiguous formats (such as 01/02/2025) may be interpreted differently depending on the date format. If your dataset uses a specific format, specify it explicitly using the format parameter.
+
+We will use these cleaned date columns later for monthly trends, customer joining analysis, and viewing activity analysis.
+_________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 15 — Handle Missing Values in Categorical Columns
+Objective: Replace missing values in categorical columns with "Unknown" to maintain data consistency.
+
+In our Netflix dataset, some customer records may have missing information, such as payment method, device, genre, or country.
+
+Instead of deleting these records, we can replace missing values with "Unknown".
+
+1. Replace Missing Payment Methods
+df["Payment_Method"] = df["Payment_Method"].fillna("Unknown")
+This replaces missing payment methods with "Unknown".
+
+2. Replace Missing Devices
+df["Device"] = df["Device"].fillna("Unknown")
+This replaces missing device information with "Unknown".
+
+3. Replace Missing Genres
+df["Genre"] = df["Genre"].fillna("Unknown")
+This replaces missing genre information with "Unknown".
+
+4. Replace Missing Countries
+df["Country"] = df["Country"].fillna("Unknown")
+This replaces missing country information with "Unknown".
+
+5. Complete Code in One Place
+# Replace missing values in categorical columnsdf["Payment_Method"] = df["Payment_Method"].fillna("Unknown")df["Device"] = df["Device"].fillna("Unknown")df["Genre"] = df["Genre"].fillna("Unknown")df["Country"] = df["Country"].fillna("Unknown")
+
+6. Check Missing Values in the Dataset
+After replacing missing values, use the following code to check missing values across all columns.
+df.isnull().sum()
+
+Explanation:
+
+- df – Selects the complete DataFrame.
+- .isnull() – Identifies missing values.
+- .sum() – Counts missing values in each column.
+This helps us understand how many missing values remain in the dataset after cleaning.
+
+7. Verify the Updated Categorical Columns
+df[[    "Payment_Method",    "Device",    "Genre",    "Country"]].isnull().sum()
+All four columns should show 0 missing values if the replacement was successful.
+
+Expected Outcome
+After completing this step:
+
+1. Replaced missing payment methods with "Unknown".
+2. Replaced missing device information with "Unknown".
+3. Replaced missing genres with "Unknown".
+4. Replaced missing countries with "Unknown".
+5. Checked missing values across the entire dataset.
+6. Preserved records instead of deleting them unnecessarily.
+
+Important Note: "Unknown" is a category label, not an actual value. We can use it later to identify missing customer information during SQL analysis and Power BI dashboard creation. Other columns may still contain missing values, which we will handle in the upcoming cleaning steps.
+____________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 15 — Feature Engineering
+Objective: Create new columns from existing data to generate meaningful insights for business analysis.
+
+Now we are starting an important part of data analytics called Feature Engineering.
+
+Feature Engineering means creating new columns using existing columns to make the dataset more useful for analysis.
+
+In our Netflix project, we will create new features that help us understand customer revenue, engagement, subscription behavior, and other business metrics.
+
+1. Calculate Customer Revenue
+We will create a new column called Customer_Revenue.
+
+For this project, we will calculate estimated customer revenue by multiplying the monthly subscription fee by the number of monthly sessions.
+
+Formula:
+
+Customer Revenue = Monthly Fee × Monthly Sessions
+
+Python Code:
+
+df["Customer_Revenue"] = (df["Monthly_Fee"] * df["Monthly_Sessions"])
+
+Explanation:
+
+- df["Customer_Revenue"] – Creates a new column named Customer_Revenue.
+- df["Monthly_Fee"] – Represents the customer's monthly subscription fee.
+- df["Monthly_Sessions"] – Represents the number of sessions in a month.
+- * – Multiplies both values.
+- The calculated result is stored in the new column.
+
+Example:
+
+Monthly_Fee	Monthly_Sessions	Customer_Revenue
+199		10			1,990
+499		15			7,485
+649		20			12,980
+199		5			995
+
+2. Verify the New Column
+df[[    "Monthly_Fee",    "Monthly_Sessions",    "Customer_Revenue"]].head(10)
+This displays the monthly fee, monthly sessions, and calculated customer revenue for the first 10 records.
+
+Expected Outcome
+After completing this step:
+
+1. Created a new column called Customer_Revenue.
+2. Calculated revenue using existing dataset columns.
+3. Added a new feature for customer-level analysis.
+4. Prepared the dataset for revenue-related analysis.
+
+Important Note: This is a project-specific estimated revenue metric, not necessarily actual Netflix revenue. Multiplying a monthly subscription fee by the number of viewing sessions does not represent actual subscription revenue. For actual monthly subscription revenue, use Monthly_Fee per paying customer per month, accounting for subscription status and billing period. Also, if each customer has multiple activity records, avoid summing repeated monthly fees as if each record represented a separate subscription.
+____________________________________________________________________________________________________________________________________________________________________________________________
+
+2. Calculate Customer Engagement Score
+Objective: Create a new column called Engagement_Score to measure customer engagement based on viewing activity, monthly sessions, and content downloads.
+
+Customer engagement helps us understand how actively customers use the Netflix platform.
+
+For this project, we will calculate the engagement score using three existing columns:
+- Watch_Hours – Total hours of content watched.
+- Monthly_Sessions – Number of sessions per month.
+- Download_Count – Total number of content downloads.
+Formula:
+
+Engagement Score = Watch Hours + Monthly Sessions + Download Count
+ Create Engagement Score
+
+# 2. Engagement Scoredf["Engagement_Score"] = (df["Watch_Hours"] + df["Monthly_Sessions"] + df["Download_Count"])
+
+
+Explanation:
+
+- df["Engagement_Score"] – Creates a new column.
+- Watch_Hours – Adds the total viewing hours.
+- Monthly_Sessions – Adds the number of monthly sessions.
+- Download_Count – Adds the number of downloads.
+- + – Adds all three values together.
+
+2. Display the Updated Dataset
+df.head()
+This displays the first five records, including the newly created Engagement_Score column.
+
+3. Example
+Watch_Hours	Monthly_Sessions	Download_Count	Engagement_Score
+25		10			5		40
+40		15			8		63
+12		5			2		19
+60		20			10		90
+
+
+Expected Outcome
+After completing this step:
+1. Created a new column called Engagement_Score.
+2. Combined viewing hours, monthly sessions, and downloads.
+3. Created a simple metric to compare customer activity.
+4. Prepared the dataset for customer engagement analysis.
+
+Important Note: This is a simple project-defined engagement score. It assumes all three metrics have equal importance, even though they use different units. A higher score indicates more recorded activity, but it should not automatically be interpreted as a better customer experience.
+___________________________________________________________________________________________________________________________________________________________________________________________
+
+3. Create Watch Category
+Objective: Categorize customers based on their total watch hours to understand their viewing activity.
+
+In this step, we will create a new column called Watch_Category to classify customers into four categories:
+1. Low
+2. Medium
+3. High
+4. Very High
+
+We will use the pd.cut() function to divide customers into different watch-hour ranges.
+
+1. Create Watch Categories
+
+Python Code:
+# 3. Watch Categorydf["Watch_Category"] = pd.cut(df["Watch_Hours"],bins=[0, 20, 50, 100, np.inf],labels=["Low", "Medium", "High", "Very High"])
+
+Explanation:
+
+- df["Watch_Category"] – Creates a new column.
+- pd.cut() – Divides numerical values into specified categories.
+- df["Watch_Hours"] – Selects the watch-hour column.
+- bins – Defines the boundaries for each category.
+- labels – Assigns category names to the corresponding ranges.
+- np.inf – Represents infinity, allowing the final category to include values above 100.
+
+2. Understand the Watch Categories
+
+Watch Hours	Category
+0–20		Low
+Above 20–50	Medium
+Above 50–100	High
+Above 100	Very High
+
+3. Display the Updated Dataset
+
+df.head()
+This displays the first five records, including the new Watch_Category column.
+
+4. Check Category Counts
+
+df["Watch_Category"].value_counts()
+
+This shows how many customers fall into each watch category.
+
+Expected Outcome
+After completing this step:
+
+1. Created a new column called Watch_Category.
+2. Classified customers into four viewing categories.
+3. Identified customers with low and high viewing activity.
+4. Prepared the dataset for customer engagement analysis.
+
+Important Note: By default, pd.cut() uses right-inclusive intervals. Therefore, the exact ranges are:
+- Low: (0, 20]
+- Medium: (20, 50]
+- High: (50, 100]
+- Very High: (100, infinity]
+A watch-hour value of exactly 0 will become NaN with the current code. If you want zero watch hours to belong to the Low category, use include_lowest=True:
+
+df["Watch_Category"] = pd.cut(    df["Watch_Hours"],    bins=[0, 20, 50, 100, np.inf],    labels=["Low", "Medium", "High", "Very High"],    include_lowest=True)
+
+_______________________________________________________________________________________________________________________________________________________________________________________
+
+4. Create Customer Age Groups
+Objective: Categorize customers into different age groups to understand customer demographics and identify which age groups use Netflix the most.
+
+In this step, we will create a new column called Age_Group to classify customers into four categories:
+1. 18–25
+2. 26–35
+3. 36–50
+4. 51+
+We will use the pd.cut() function to divide customers based on their ages.
+
+1. Create Customer Age Groups
+
+Python Code:
+# 4. Customer Age Groupdf["Age_Group"] = pd.cut(    df["Age"],    bins=[17, 25, 35, 50, 100],    labels=[        "18-25",        "26-35",        "36-50",        "51+"    ])
+
+Explanation:
+- df["Age_Group"] – Creates a new column.
+- pd.cut() – Divides numerical values into specified categories.
+- df["Age"] – Selects the customer's age.
+- bins – Defines the age boundaries.
+- labels – Assigns names to the age groups.
+
+2. Understand the Age Groups
+Age Range	Category
+18–25		18-25
+26–35		26-35
+36–50		36-50
+51–100		51+
+
+3. Display the Updated Dataset
+
+df.head()
+This displays the first five records, including the new Age_Group column.
+
+4. Check Age Group Counts
+df["Age_Group"].value_counts()
+This shows how many customer records belong to each age group.
+
+Expected Outcome
+After completing this step:
+
+1. Created a new column called Age_Group.
+2. Classified customers into four age categories.
+3. Made customer demographic analysis easier.
+4. Prepared the dataset for age-wise customer analysis in SQL and Power BI.
+
+Important Note: The current pd.cut() code uses right-inclusive intervals. The age ranges will be:
+
+- 18–25: (17, 25]
+- 26–35: (25, 35]
+- 36–50: (35, 50]
+- 51+: (50, 100]
+This correctly includes ages 18 through 100, based on the age filter applied in Step 11.
+____________________________________________________________________________________________________________________________________________________________________________
+
+5. Create Account Active Flag
+Objective: Create a numerical column to identify whether a customer's Netflix account is active or not.
+
+In this step, we will create a new column called Active_Flag.
+
+We will use the np.where() function to convert account status into numerical values:
+- Active = 1
+- Cancelled = 0
+- Paused = 0
+This makes it easier to calculate active customer counts and perform analysis in SQL and Power BI.
+
+1. Create Active Flag
+
+Python Code:
+# 5. Account Active Flagdf["Active_Flag"] = np.where(    df["Account_Status"] == "Active",    1,    0)
+
+Explanation:
+
+- df["Active_Flag"] – Creates a new column.
+- np.where() – Applies a condition and returns values based on the result.
+- df["Account_Status"] == "Active" – Checks whether the customer's account status is Active.
+- 1 – Assigned when the condition is True.
+- 0 – Assigned when the condition is False.
+
+2. Understand the Active Flag
+
+Account_Status	Active_Flag
+Active		1
+Cancelled	0
+Paused		0
+
+3. Display the Updated Dataset
+df.head()
+
+This displays the first five records, including the new Active_Flag column.
+
+4. Check Active and Inactive Customer Counts
+df["Active_Flag"].value_counts()
+
+This shows how many records have an active flag of 1 and how many have a flag of 0.
+
+Expected Outcome
+After completing this step:
+
+1. Created a new column called Active_Flag.
+2. Converted account status into numerical values.
+3. Assigned 1 to active accounts and 0 to other accounts.
+4. Made active customer analysis easier.
+Important Note: This calculation groups both Cancelled and Paused accounts under 0. It is useful for identifying active accounts, but it does not distinguish between cancelled and paused customers. The original Account_Status column should be retained for detailed analysis.
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 16 — Final Data Quality Check
+Objective: Perform a final quality check to ensure the dataset is clean, consistent, and ready for further analysis.
+
+After completing all the data-cleaning and feature-engineering steps, we need to verify the dataset once again.
+
+We will check:
+1. Dataset structure and data types.
+2. Remaining missing values.
+3. Duplicate records.
+4. Numerical column statistics.
+
+1. Check Dataset Information
+df.info()
+
+Explanation:
+- Displays the total number of rows and columns.
+- Shows column names.
+- Displays non-null values.
+- Shows data types of each column.
+- Provides memory usage.
+This helps us confirm that columns have the correct data types.
+
+2. Check Missing Values
+df.isnull().sum()
+
+Explanation:
+- .isnull() identifies missing values.
+- .sum() counts missing values in each column.
+This helps us identify whether any missing values remain after cleaning.
+
+Note: Some missing values may still exist intentionally, especially in columns where missing information has not yet been handled.
+
+3. Check Duplicate Records
+df.duplicated().sum()
+
+Explanation:
+- duplicated() identifies completely duplicated rows.
+- sum() counts the total number of duplicate records.
+Ideally, the result should be 0 after removing duplicate rows in Step 6.
+
+4. Check Numerical Statistics
+df.describe()
+
+Explanation:
+
+This provides a statistical summary of numerical columns.
+
+It includes:
+- count – Number of non-missing values.
+- mean – Average value.
+- std – Standard deviation.
+- min – Minimum value.
+- 25% – First quartile.
+- 50% – Median.
+- 75% – Third quartile.
+- max – Maximum value.
+This helps us identify unusual numerical values and verify the cleaned data.
+
+5. Complete Final Data Quality Check
+You can execute all four commands together:
+
+# STEP 16 — Final Data Quality Check# Check dataset informationdf.info()# Check missing valuesdf.isnull().sum()# Check duplicate recordsdf.duplicated().sum()# Check numerical statisticsdf.describe()
+
+Expected Outcome
+After completing this step:
+
+1. Verified the dataset structure and data types.
+2. Checked remaining missing values.
+3. Confirmed duplicate records.
+4. Reviewed numerical statistics.
+5. Ensured the dataset is ready for further analysis.
+Important Line for Your Project Presentation
+
+"After completing the data-cleaning process, we perform a final data quality check to ensure that our dataset is clean, consistent, and ready for analysis."
+What's Next?
+Our Python data-cleaning process is now complete.
+
+Project Workflow:
+1. Excel – Understand the raw dataset.
+2. Python – Clean and transform the dataset.
+3. SQL – Perform business analysis and answer management questions.
+4. Power BI – Create an interactive dashboard.
+Next Step: SQL Analysis!
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+If after cleaning also any value is null the do the below formula.
+
+Handle Missing Values in Watch Category
+Objective: Replace missing values in the Watch_Category column with "Unknown".
+
+Since Watch_Category is a categorical column, we must add "Unknown" as a category before filling missing values.
+
+Python Code:
+
+# Add Unknown as a new categorydf["Watch_Category"] = df["Watch_Category"].cat.add_categories(["Unknown"])# Replace missing valuesdf["Watch_Category"] = df["Watch_Category"].fillna("Unknown")
+
+Explanation:
+- .cat.add_categories(["Unknown"]) – Adds "Unknown" to the existing categories.
+- .fillna("Unknown") – Replaces missing values with "Unknown".
+- The updated values are stored in the same column.
+Verify the Results:
+# Check category countsdf["Watch_Category"].value_counts()# Check missing valuesdf["Watch_Category"].isnull().sum()
+
+Expected Outcome:
+- Added "Unknown" as a valid category.
+- Replaced missing watch categories.
+- Verified that no missing values remain in this column.
+Important Note: We use "Unknown" because Watch_Category contains categorical text values. Median calculation is not appropriate for this column.
+
+_______________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 17 — Export Cleaned Dataset to Excel and CSV
+Objective: Export the cleaned and processed Netflix dataset into Excel and CSV formats for further analysis using SQL and Power BI.
+
+After completing data cleaning, feature engineering, and the final data quality check, we need to save our cleaned dataset.
+
+We will export the dataset into two formats:
+1. Excel (.xlsx)
+2. CSV (.csv)
+1. Export Dataset to Excel
+
+Python Code:
+# Export cleaned dataset to Exceldf.to_excel(    "Netflix_Clean_Data.xlsx",    index=False)
+
+Explanation:
+- df.to_excel() – Exports the DataFrame into an Excel file.
+- "Netflix_Clean_Data.xlsx" – Specifies the output filename.
+- index=False – Prevents Pandas from adding an extra index column to the Excel file.
+
+2. Export Dataset to CSV
+
+Python Code:
+# Export cleaned dataset to CSVdf.to_csv(    "Netflix_Clean_Data.csv",    index=False)
+
+Explanation:
+- df.to_csv() – Exports the DataFrame into CSV format.
+- "Netflix_Clean_Data.csv" – Specifies the output filename.
+- index=False – Prevents the DataFrame index from being included in the CSV file.
+
+3. Verify Exported Files
+After executing the code, check whether the files have been created successfully.
+import osprint(os.path.exists("Netflix_Clean_Data.xlsx"))print(os.path.exists("Netflix_Clean_Data.csv"))
+
+If both outputs are True, the files have been created successfully.
+
+Expected Output
+You should have two cleaned dataset files:
+
+File Name			Format		Purpose
+Netflix_Clean_Data.xlsx		Excel		Reviewing and exploring cleaned data
+Netflix_Clean_Data.csv		CSV		Importing data into SQL and other tools
+
+Expected Outcome
+After completing this step:
+1. Exported the cleaned dataset into Excel format.
+2. Exported the cleaned dataset into CSV format.
+3. Saved the processed data for future use.
+4. Prepared the dataset for SQL analysis and Power BI dashboard development.
+
+Important Note: By default, Pandas saves these files in the current working directory of your Python environment. You can check the directory using:
+os.getcwd()
+
+Project Progress
+Our Python data-cleaning and feature-engineering process is complete!
+
+Next Stage: SQL Analysi
+________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 18 — Connect Python with MySQL Database
+Objective: Create a MySQL database, establish a connection between Python and MySQL, and upload the cleaned Netflix dataset into a MySQL table.
+
+After completing data cleaning and exporting the dataset, we will move to the SQL analysis stage.
+
+In this step, we will transfer our cleaned dataset from Python Pandas into MySQL.
+
+1. Create a Database in MySQL
+Open MySQL Workbench and execute the following SQL query:
+CREATE DATABASE netflix_db;
+
+Explanation:
+- CREATE DATABASE – Creates a new database.
+- netflix_db – Name of our project database.
+
+2. Select the Database
+After creating the database, select it using:
+USE netflix_db;
+
+Explanation:
+- USE – Selects an existing database.
+- netflix_db – Database where we will store our Netflix dataset.
+
+3. Install Required Python Libraries
+Before connecting Python with MySQL, install the required libraries.
+!pip install sqlalchemy pymysql
+
+Explanation:
+- sqlalchemy – Helps Python communicate with databases.
+- pymysql – Provides the MySQL database driver.
+
+4. Import SQLAlchemy
+from sqlalchemy import create_engine
+
+Explanation:
+create_engine() helps establish a connection between Python and MySQL.
+
+5. Create a MySQL Connection
+engine = create_engine(    "mysql+pymysql://root:password@localhost/netflix_db")
+
+Explanation:
+Component	Meaning
+mysql		Database type
+pymysql		MySQL driver
+root		MySQL username
+password	MySQL password
+localhost	MySQL server address
+netflix_db	Database name
+Important: Replace password with your actual MySQL password.
+
+6. Upload the Cleaned Dataset to MySQL
+Now, upload the cleaned Pandas DataFrame into MySQL.
+df.to_sql("netflix_customers", con=engine, if_exists="replace", index=False)
+
+Explanation:
+- df.to_sql() – Uploads the Pandas DataFrame into a SQL table.
+- "netflix_customers" – Name of the table.
+- con=engine – Uses the MySQL connection.
+- if_exists="replace" – Replaces the existing table if it already exists.
+- index=False – Prevents Pandas from uploading the DataFrame index as an additional column.
+
+7. Complete Python Code
+You can execute the following code together:
+
+# Import SQLAlchemyfrom sqlalchemy import create_engine# Create MySQL connectionengine = create_engine(    "mysql+pymysql://root:YOUR_PASSWORD@localhost/netflix_db")# Upload cleaned datasetdf.to_sql(    "netflix_customers",    con=engine,    if_exists="replace",    index=False)print("Netflix dataset uploaded successfully!")
+
+8. Verify the Data in MySQL Workbench
+After uploading the dataset, open MySQL Workbench and execute the following queries.
+
+Check available tables:
+
+SHOW TABLES;
+Display the first 10 records:
+
+SELECT *
+FROM netflix_customers
+LIMIT 10;
+Check total records:
+SELECT COUNT(*)
+FROM netflix_customers;
+Check table structure:
+DESCRIBE netflix_customers;
+
+Expected Outcome
+After completing this step:
+
+1. Created a MySQL database called netflix_db.
+2. Connected Python with MySQL using SQLAlchemy.
+3. Uploaded the cleaned dataset into MySQL.
+4. Created a table called netflix_customers.
+5. Verified the uploaded records in MySQL Workbench.
+
+Important Notes
+- Make sure MySQL Server is running.
+- Create the database before uploading the dataset.
+- Use your actual MySQL password.
+- Keep if_exists="replace" for the initial upload. It will delete and recreate the table if it already exists.
+
+Project Progress
+Stage				Tool		Status
+Raw Data Exploration		Excel		Completed
+Data Cleaning			Python Pandas	Completed
+Feature Engineering		Python Pandas	Completed
+Data Export			Excel / CSV	Completed
+Database Creation		MySQL		Current Step
+Business Analysis		SQL		Next
+Dashboard Development		Power BI	Upcoming
+
+Next Step: STEP 19 — SQL Business Analysis
+
+We will start answering management questions using SQL queries, such as total customers, popular subscription plans, country-wise customers, revenue, and customer engagement.
+
+_____________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 18 — Connect Python with MySQL and Upload Data
+Objective
+Connect our cleaned Netflix dataset from Python to MySQL and store it in a SQL database for further analysis.
+We will use SQLAlchemy and PyMySQL to establish the connection and upload our cleaned dataset.
+
+1. Create a Database in MySQL
+Open MySQL Workbench and execute:
+
+CREATE DATABASE netflix_db;
+
+USE netflix_db;
+
+Explanation:
+- CREATE DATABASE creates a new database.
+- USE selects the database where we want to store our data.
+
+2. Install Required Libraries
+Run this command in your Jupyter Notebook:
+!pip install sqlalchemy pymysql
+
+Explanation:
+- SQLAlchemy helps Python communicate with SQL databases.
+- PyMySQL allows Python to connect to MySQL.
+
+3. Import Required Libraries
+from sqlalchemy import create_engine, URLfrom getpass import getpass
+
+4. Connect Python with MySQL
+Use the following code:
+
+password = getpass("Enter your MySQL password: ")connection_url = URL.create(    "mysql+pymysql",    username="root",    password=password,    host="localhost",    port=3306,    database="netflix_db")engine = create_engine(connection_url)
+
+Explanation:
+- username: MySQL username.
+- password: Your MySQL password.
+- host: MySQL server address.
+- port: MySQL default port.
+- database: Database we created.
+Using getpass() keeps your password from appearing directly in the notebook code.
+
+5. Test MySQL Connection
+Before uploading the dataset, check whether Python can connect to MySQL.
+with engine.connect() as connection:    print("MySQL Connected Successfully!")
+
+Expected Output:
+MySQL Connected Successfully!
+
+6. Check Duplicate Column Names
+Before uploading, check whether your DataFrame contains duplicate column names.
+df.columns.tolist()
+
+To identify duplicate names, including names that differ only by capitalization:
+df.columns[    df.columns.str.lower().duplicated()].tolist()
+
+In our project, the error occurred because the DataFrame contained:
+- Join_Date
+- join_date
+MySQL treats these as duplicate column names.
+
+Remove the duplicate column:
+df = df.loc[:, ~df.columns.str.lower().duplicated()]
+
+This keeps the first occurrence and removes subsequent case-insensitive duplicates.
+
+Verify:
+df.columns.str.lower().duplicated().sum()
+
+Expected output:
+0
+
+Important: Check the duplicate columns before removing them. Make sure the first occurrence contains the data you want to retain.
+
+7. Upload DataFrame to MySQL
+Now upload the cleaned dataset into the MySQL database.
+
+df.to_sql(    "netflix_customers",    con=engine,    if_exists="replace",    index=False)print("Data uploaded successfully!")
+
+Explanation:
+
+Parameter		Meaning
+netflix_customers	SQL table name
+con=engine		MySQL connection
+if_exists="replace"	Replaces the existing table
+index=False		Does not upload the Pandas index
+
+Important: replace drops and recreates the existing table. Use it carefully if the table already contains data you want to preserve.
+
+8. Verify Data in MySQL Workbench
+After uploading, open MySQL Workbench and execute these queries.
+
+Check available tables:
+SHOW TABLES;
+
+Display the first 10 records:
+SELECT *
+FROM netflix_customers
+LIMIT 10;
+
+Check total number of records:
+SELECT COUNT(*)
+FROM netflix_customers;
+
+Check table structure:
+DESCRIBE netflix_customers;
+
+Expected Result
+After completing this step:
+
+1. MySQL database netflix_db is created.
+2. Python successfully connects to MySQL.
+3. Duplicate column names are handled.
+4. Cleaned Netflix data is uploaded into the netflix_customers table.
+5. Data is ready for SQL analysis.
+Final Outcome: Our cleaned Netflix dataset is now stored in MySQL and ready for business analysis using SQL queries.
+____________________________________________________________________________________________________________________________________________________________________________
+
+STEP 19 — SQL Business Analysis
+Objective
+Analyze the cleaned Netflix dataset using SQL and answer important business questions.
+In this step, we will use SQL queries to understand customer behaviour, subscription plans, revenue, content preferences, device usage, and customer engagement.
+
+1. Verify Data in MySQL
+Before starting the analysis, check whether our table is available.
+
+Show all tables:
+SHOW TABLES;
+Display all records:
+SELECT *
+FROM netflix_customers;
+
+Q1. Calculate Total Customers
+Business Question: How many customers are present in the Netflix dataset?
+
+SELECT
+    COUNT(*) AS Total_Customers
+FROM netflix_customers;
+
+Explanation:
+- COUNT(*) counts all records.
+- AS Total_Customers gives the result a meaningful column name.
+Expected Insight: Total number of customer records available in the dataset.
+
+Q2. Calculate Active Customers
+Business Question: How many customers currently have an active account?
+
+SELECT
+    COUNT(*) AS Active_Customers
+FROM netflix_customers
+WHERE Account_Status = 'Active';
+
+Explanation:
+- WHERE filters records based on a condition.
+- Only customers with Account_Status = 'Active' are counted.
+Expected Insight: Number of active customer records.
+
+Q3. Customers by Subscription Plan
+Business Question: Which subscription plan is the most popular?
+
+SELECT
+    Subscription_Plan,
+    COUNT(*) AS Customers
+FROM netflix_customers
+GROUP BY Subscription_Plan
+ORDER BY Customers DESC;
+
+Explanation:
+- GROUP BY groups customers according to their subscription plan.
+- COUNT(*) counts records in each group.
+- ORDER BY Customers DESC sorts results from highest to lowest.
+Expected Insight: Identify the most popular subscription plan.
+
+Q4. Revenue by Subscription Plan
+Business Question: Which subscription plan generates the highest calculated revenue?
+
+SELECT
+    Subscription_Plan,
+    SUM(Customer_Revenue) AS Revenue
+FROM netflix_customers
+GROUP BY Subscription_Plan
+ORDER BY Revenue DESC;
+
+Explanation:
+- SUM() calculates the total of a numeric column.
+- GROUP BY groups the results by subscription plan.
+- ORDER BY ranks plans by calculated revenue.
+Expected Insight: Identify which subscription plan has the highest calculated revenue.
+
+Important Note: In our Python project, Customer_Revenue was calculated as Monthly_Fee × Monthly_Sessions. This is an activity-weighted project metric, not actual subscription revenue. Actual subscription revenue should be calculated using subscription fees and billing periods without multiplying by viewing sessions.
+
+Q5. Identify Popular Genres
+Business Question: Which content genres are most popular among customers?
+
+SELECT
+    Genre,
+    COUNT(*) AS Views
+FROM netflix_customers
+GROUP BY Genre
+ORDER BY Views DESC;
+
+Explanation:
+- Groups records by genre.
+- Counts records belonging to each genre.
+- Sorts genres from highest to lowest.
+Expected Insight: Identify the most frequently recorded genres.
+
+Note: This query counts dataset records, not verified individual viewing events.
+
+Q6. Country-Wise Customers
+Business Question: Which countries have the highest number of customers?
+
+SELECT
+    Country,
+    COUNT(*) AS Customers
+FROM netflix_customers
+GROUP BY Country
+ORDER BY Customers DESC;
+
+Explanation:
+- Groups records by country.
+- Counts records for each country.
+- Sorts countries in descending order.
+Expected Insight: Identify countries with the highest customer representation.
+
+Q7. Analyze Device Usage
+Business Question: Which devices are most commonly used for streaming?
+
+SELECT
+    Device,
+    COUNT(*) AS Users
+FROM netflix_customers
+GROUP BY Device
+ORDER BY Users DESC;
+
+Explanation:
+- Groups records by device.
+- Counts records for each device.
+- Sorts devices based on usage count.
+Expected Insight: Identify the most frequently recorded streaming device.
+
+Q8. Average Watch Hours by Subscription Plan
+Business Question: Which subscription plan has the highest average watch hours?
+
+SELECT
+    Subscription_Plan,
+    ROUND(AVG(Watch_Hours), 2) AS Avg_Watch_Hours
+FROM netflix_customers
+GROUP BY Subscription_Plan;
+
+Explanation:
+- AVG() calculates the average watch hours.
+- ROUND() limits the result to two decimal places.
+- GROUP BY calculates the average separately for each subscription plan.
+Expected Insight: Compare customer engagement across subscription plans.
+
+Q9. Top 10 Customers by Revenue
+Business Question: Who are the top 10 customers based on calculated revenue?
+
+SELECT
+    Customer_Name,
+    Customer_Revenue
+FROM netflix_customers
+ORDER BY Customer_Revenue DESC
+LIMIT 10;
+
+Explanation:
+- ORDER BY Customer_Revenue DESC sorts customers from highest to lowest.
+- LIMIT 10 displays only the top 10 records.
+Expected Insight: Identify the top 10 customers according to the project's calculated revenue metric.
+
+Q10. Movie vs TV Show Analysis
+Business Question: How many records belong to movies and TV shows?
+
+SELECT
+    Content_Type,
+    COUNT(*) AS Total
+FROM netflix_customers
+GROUP BY Content_Type;
+
+Explanation:
+- Groups records by content type.
+- Counts the records for each content type.
+Expected Insight: Compare the representation of movies and TV shows in the dataset.
+
+Q11. Average Rating by Genre
+Business Question: Which genre has the highest average customer rating?
+
+SELECT
+    Genre,
+    ROUND(AVG(Avg_Rating), 2) AS Avg_Rating
+FROM netflix_customers
+GROUP BY Genre
+ORDER BY Avg_Rating DESC;
+
+Explanation:
+- AVG() calculates the average rating for each genre.
+- ROUND() displays two decimal places.
+- ORDER BY Avg_Rating DESC ranks genres from highest to lowest rating.
+Expected Insight: Identify genres with the highest average ratings.
+
+Q12. Analyze Account Status
+Business Question: How many customers are active, cancelled, or paused?
+
+SELECT
+    Account_Status,
+    COUNT(*) AS Customers
+FROM netflix_customers
+GROUP BY Account_Status;
+
+Explanation:
+- Groups records by account status.
+- Counts records belonging to each status.
+Expected Insight: Understand the distribution of customer account statuses.
+
+Important SQL Concepts Covered
+SQL Concept		Purpose
+SELECT			Retrieve data
+COUNT()			Count records
+SUM()			Calculate totals
+AVG()			Calculate averages
+ROUND()			Round numerical values
+WHERE			Filter records
+GROUP BY		Group records
+ORDER BY		Sort results
+DESC			Sort in descending order
+LIMIT			Restrict the number of results
+
+Expected Outcome
+After completing STEP 19, you should be able to:
+
+1. Calculate total and active customers.
+2. Analyze subscription plan popularity.
+3. Compare calculated revenue across plans.
+4. Identify popular genres.
+5. Analyze country-wise customer distribution.
+6. Understand device usage.
+7. Compare average watch hours.
+8. Identify top customers.
+9. Compare movies and TV shows.
+10. Analyze ratings and account status.
+Important Data Note: These queries count rows. If a customer appears multiple times in the dataset, use COUNT(DISTINCT Customer_ID) instead of COUNT(*) when you need the actual unique customer count.
+
+Final Outcome: We have completed the initial SQL business analysis and extracted useful insights from our cleaned Netflix dataset. These results will help us build an interactive Power BI dashboard in the next stage.
+___________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 20 — Import Clean Data into Power BI
+Objective
+
+Import our cleaned Netflix dataset into Power BI to create interactive dashboards and visualize business insights.
+Method 1 — Import Data from MySQL (Recommended)
+
+Step 1: Open Power BI Desktop
+1. Open Power BI Desktop.
+2. Go to the Home tab.
+3. Click Get Data.
+4. Select More.
+
+Step 2: Select MySQL Database
+1. Search for MySQL database.
+2. Select MySQL database.
+3. Click Connect.
+
+Step 3: Enter Database Details
+Enter the following information:
+Field		Value
+Server		localhost:3306
+Database	netflix_db
+
+Click OK.
+
+Step 4: Enter MySQL Credentials
+Select Database authentication.
+
+Enter:
+- Username: root
+- Password: Your MySQL password.
+Click Connect.
+
+Note: If Power BI asks you to install MySQL Connector/NET, install the required connector and restart Power BI.
+Step 5: Select Your SQL Table
+A Navigator window will appear.
+1. Expand netflix_db.
+2. Find netflix_customers.
+3. Select the checkbox beside it.
+4. Click Load.
+Your cleaned Netflix dataset will now be imported into Power BI.
+
+Method 2 — Import Data from Excel
+If you prefer importing the cleaned Excel file:
+1. Open Power BI Desktop.
+2. Click Home → Get Data.
+3. Select Excel Workbook.
+4. Browse for Netflix_Clean_Data.xlsx.
+5. Select the file.
+6. Choose the required sheet.
+7. Click Load.
+
+Step 6: Verify Imported Data
+After importing:
+
+1. Click the Data View icon on the left.
+2. Select the netflix_customers table.
+3. Check whether all columns and records are available.
+
+Verify important columns:
+- Customer_ID
+- Customer_Name
+- Age
+- Country
+- Subscription_Plan
+- Account_Status
+- Watch_Hours
+- Monthly_Fee
+- Customer_Revenue
+- Engagement_Score
+- Watch_Category
+- Age_Group
+
+Step 7: Check Data Types
+In Power BI, verify these data types:
+
+Column			Data Type
+Customer_ID		Text
+Customer_Name		Text
+Age			Whole Number
+Join_Date		Date
+Last_Watch_Date		Date
+Watch_Hours		Decimal Number
+Monthly_Fee		Whole Number
+Customer_Revenue	Decimal Number
+Avg_Rating		Decimal Number
+Engagement_Score	Decimal Number
+Active_Flag		Whole Number
+
+If any column has an incorrect data type, select it and change its type from the Column Tools → Data Type option.
+Expected Outcome
+After completing this step:
+
+1. Cleaned Netflix data is imported into Power BI.
+2. All required columns are available.
+3. Data types are verified.
+4. Dataset is ready for dashboard development.
+My recommendation: Use the MySQL connection method for this project. Keep Excel as a backup source.
+
+Next Step: We will create Power BI measures using DAX, including Total Customers, Active Customers, Total Revenue, Average Watch Hours, and Customer Engagement.
+
+_________________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 21 — Design Power BI Dashboard Layout
+Objective
+Create an interactive Netflix dashboard to analyze customer demographics, subscription plans, revenue, content preferences, and customer engagement.
+
+Dashboard Structure
+We will divide the dashboard into four major sections.
+
+Row 1 — KPI Cards
+Create five Card visuals at the top of the dashboard.
+Card		KPI			DAX Measure
+Card 1		Total Customers		Total Customers
+Card 2		Active Customers	Active Customers
+Card 3		Total Revenue		Total Revenue
+Card 4		Average Watch Hours	Average Watch Hours
+Card 5		Average Rating	A	verage Rating
+
+Row 2 — Customer Analysis
+
+Visual		Analysis			Chart Type
+Visual 1	Customers by Subscription Plan	Clustered Column Chart
+Visual 2	Customers by Country		Map / Bar Chart
+Visual 3	Account Status Distribution	Donut Chart
+
+Row 3 — Content Analysis
+
+Visual		Analysis		Chart Type
+Visual 4	Popular Genres		Bar Chart
+Visual 5	Movie vs TV Show	Donut Chart
+Visual 6	Top 10 Titles		Bar Chart
+
+Row 4 — Engagement Analysis
+
+Visual		Analysis				Chart Type
+Visual 7	Watch Hours by Subscription Plan	Column Chart
+Visual 8	Device Usage				Donut Chart
+Visual 9	Monthly Sessions by Plan		Column Chart
+Visual 10	Downloads by Genre			Bar Chart
+________________________________________________________________________________________________________________________________________________
+
+STEP 21 — Add Interactive Slicers in Power BI
+Objective
+Add interactive slicers to the Netflix dashboard so users can filter and analyze data based on different categories.
+
+Slicers help users explore specific customer segments, subscription plans, content preferences, and engagement patterns.
+
+1. Slicers Required
+We will create the following 9 slicers:
+No.	Slicer	Purpose
+1	Country	Filter customers by country
+2	Subscription Plan	Filter Basic, Standard, Premium plans
+3	Content Type	Filter Movies and TV Shows
+4	Genre	Filter by content genre
+5	Device	Filter Mobile, TV, Laptop, etc.
+6	Payment Method	Filter by payment method
+7	Account Status	Filter Active, Cancelled, Paused accounts
+8	Age Group	Filter customers by age group
+9	Watch Category	Filter customers by viewing activity
+
+
+2. How to Create a Slicer
+Follow these steps for each slicer.
+
+Step 1: Open Power BI Desktop.
+
+Step 2: Go to the Visualizations pane.
+
+Step 3: Click the Slicer visual icon.
+
+Step 4: Drag the required column into the Field section.
+
+For example, to create a Country slicer:
+1. Select the Slicer visual.
+2. Find Country in the Data pane.
+3. Drag Country into the slicer's Field section.
+Your Country slicer is ready.
+
+3. Repeat for All Slicers
+Create the remaining slicers using these columns:
+
+Slicer			Power BI Field
+Country			Country
+Subscription Plan	Subscription_Plan
+Content Type		Content_Type
+Genre			Genre
+Device			Device
+Payment Method		Payment_Method
+Account Status		Account_Status
+Age Group		Age_Group
+Watch Category		Watch_Category
+
+4. Format the Slicers
+For a professional Netflix-style dashboard:
+- Change slicer style to Dropdown where appropriate.
+- Enable Search for Country and Genre.
+- Use a dark background.
+- Use white text.
+- Highlight selected values in red.
+- Give slicers consistent sizes.
+- Keep slicers aligned.
+
+5. Recommended Slicer Placement
+Place the slicers in a horizontal section below the dashboard title or in a vertical panel on the left.
+
+---------------------------------------------------------
+                NETFLIX DATA ANALYTICS
+---------------------------------------------------------
+ Country | Subscription Plan | Content Type | Genre
+---------------------------------------------------------
+ Device | Payment Method | Account Status | Age Group
+---------------------------------------------------------
+                 Watch Category
+---------------------------------------------------------
+                    KPI CARDS
+---------------------------------------------------------
+               CUSTOMER ANALYSIS
+---------------------------------------------------------
+                CONTENT ANALYSIS
+---------------------------------------------------------
+              ENGAGEMENT ANALYSIS
+---------------------------------------------------------
+
+6. Test Slicer Functionality
+After creating all slicers:
+1. Select a country, such as India.
+2. Check whether KPI cards update.
+3. Select a subscription plan.
+4. Check whether charts update.
+5. Select a genre.
+6. Verify whether content visuals respond.
+Important: If a slicer does not affect a particular visual, check its visual interactions using Format → Edit interactions.
+
+Expected Outcome
+After completing STEP 21:
+- 9 interactive slicers are created.
+- Users can filter dashboard data.
+- KPI cards and charts respond to selections.
+- Dashboard becomes easier to explore.
+__________________________________________________________________________________________________________________________________________________________________
+
+Create a Separate DAX Measures Table
+
+Step 1 — Create a New Table
+1. Open Power BI Desktop.
+2. Go to the Home tab.
+3. Click Enter Data.
+4. Create a column named Dummy.
+
+Dummy
+1
+
+5. Rename the table to:
+DAX Measures
+
+6. Click Load.
+
+Step 2 — Hide the Dummy Column
+1. Go to the Data or Model view.
+2. Find the DAX Measures table.
+3. Right-click the Dummy column.
+4. Select Hide in report view.
+Now you have a dedicated table for your measures.
+
+Step 3 — Create Measures Inside This Table
+1. Select the DAX Measures table.
+2. Go to Modeling → New Measure.
+3. Create your DAX measures.
+
+For example:
+
+1. Total Customers
+Total Customers =
+DISTINCTCOUNT(netflix_customers[Customer_ID])
+
+2. Active Customers
+Active Customers =
+CALCULATE(
+    [Total Customers],
+    netflix_customers[Account_Status] = "Active"
+)
+
+3. Cancelled Customers
+Cancelled Customers =
+CALCULATE(
+    [Total Customers],
+    netflix_customers[Account_Status] = "Cancelled"
+)
+
+4. Total Revenue
+Total Revenue =
+SUM(netflix_customers[Customer_Revenue])
+
+5. Average Watch Hours
+Average Watch Hours =
+AVERAGE(netflix_customers[Watch_Hours])
+
+6. Average Rating
+Average Rating =
+AVERAGE(netflix_customers[Avg_Rating])
+
+7. Average Sessions
+Average Sessions =
+AVERAGE(netflix_customers[Monthly_Sessions])
+
+Step 4 — Organize Your Measures
+Your Power BI Fields pane should look something like this:
+
+DAX Measures
+    Total Customers
+    Active Customers
+    Cancelled Customers
+    Total Revenue
+    Average Watch Hours
+    Average Rating
+    Average Sessions
+
+netflix_customers
+    Customer_ID
+    Customer_Name
+    Age
+    Country
+    Genre
+    Subscription_Plan
+    ...
+
+Step 5 — Important Notes for Your Project
+
+Measure			Purpose
+Total Customers		Counts unique customers
+Active Customers	Counts active customers
+Cancelled Customers	Counts cancelled customers
+Total Revenue		Calculates the project revenue metric
+Average Watch Hours	Calculates average viewing hours
+Average Rating		Calculates average content rating
+Average Sessions	Calculates average monthly sessions
+
+
+My suggestion: Keep all future DAX measures in this same table. We can also organize them into display folders later when our project gets bigger.
+
+This will be our dedicated DAX Measures table for the Netflix Analytics Dashboard.
+
+_______________________________________________________________________________________________________________________________________________________________________________
+
+STEP 22 — Power BI DAX Measures
+Objective
+Create DAX (Data Analysis Expressions) measures in Power BI to calculate important business metrics such as total customers, active customers, revenue, average watch hours, ratings, and sessions.
+These measures will be used in KPI cards and dashboard visuals.
+
+1. Total Customers
+Business Question: How many total customers are present in the dataset?
+
+Total Customers =
+COUNTROWS(netflix_customers)
+
+Explanation:
+- COUNTROWS() counts all rows in the table.
+- Returns the total number of records.
+Note: If a customer appears multiple times, use DISTINCTCOUNT() to count unique customers:
+
+Total Customers =
+DISTINCTCOUNT(netflix_customers[Customer_ID])
+
+For our dashboard, use the unique customer version if the dataset contains repeated customer IDs.
+
+2. Active Customers
+Business Question: How many customers have an active account?
+Active Customers =
+CALCULATE(
+    [Total Customers],
+    netflix_customers[Account_Status] = "Active"
+)
+
+Explanation:
+- CALCULATE() modifies the filter context.
+- Filters records where Account_Status is Active.
+- Calculates the total active customers.
+
+3. Cancelled Customers
+Business Question: How many customers have cancelled their accounts?
+
+Cancelled Customers =
+CALCULATE(
+    [Total Customers],
+    netflix_customers[Account_Status] = "Cancelled"
+)
+
+Explanation:
+- Filters customers whose account status is Cancelled.
+- Calculates the total cancelled customers.
+
+4. Total Revenue
+Business Question: What is the total calculated revenue?
+
+Total Revenue =
+SUM(netflix_customers[Customer_Revenue])
+
+Explanation:
+- SUM() adds all values in the Customer_Revenue column.
+- Returns the total project-calculated revenue.
+Important: Our Customer_Revenue column was calculated using Monthly_Fee × Monthly_Sessions. Therefore, this is an activity-weighted project metric, not actual subscription revenue.
+
+5. Average Watch Hours
+Business Question: How many hours do customers watch on average?
+
+Average Watch Hours =
+AVERAGE(netflix_customers[Watch_Hours])
+
+Explanation:
+- AVERAGE() calculates the average value of Watch_Hours.
+- Useful for understanding customer viewing behaviour.
+
+6. Average Rating
+Business Question: What is the average content rating?
+
+Average Rating =
+AVERAGE(netflix_customers[Avg_Rating])
+
+Explanation:
+- Calculates the average of all available ratings.
+- Helps understand overall content ratings.
+
+7. Average Sessions
+Business Question: How many sessions do customers have on average?
+
+Average Sessions =
+AVERAGE(netflix_customers[Monthly_Sessions])
+
+Explanation:
+- Calculates the average monthly sessions.
+- Helps understand customer engagement.
+
+8. How to Create DAX Measures in Power BI
+Follow these steps for every measure:
+
+1. Open Power BI Desktop.
+2. Select the netflix_customers table in the Data pane.
+3. Go to the Modeling tab.
+4. Click New Measure.
+5. Enter the DAX formula in the formula bar.
+6. Press Enter.
+Repeat these steps for all seven measures.
+
+9. Final DAX Measures List
+No.	Measure				Purpose
+1	Total Customers			Count unique customers
+2	Active Customers		Count active customers
+3	Cancelled Customers		Count cancelled customers
+4	Total Revenue			Calculate total project revenue metric
+5	Average Watch Hours		Calculate average viewing hours
+6	Average Rating			Calculate average rating
+7	Average Sessions		Calculate average monthly sessions
+
+
+Expected Outcome
+After completing STEP 22:
+- Seven DAX measures are created.
+- KPI calculations are ready.
+- Measures can be used in charts and cards.
+- Dashboard calculations respond to slicer selections.
+Important: All customer-count measures should use the same unique-customer logic. The measures above use [Total Customers], so the active and cancelled counts will also count unique customers when you use the DISTINCTCOUNT() version.
+
+Next Step: Use these DAX measures to create and format the five KPI Cards at the top of the Netflix dashboard.
+____________________________________________________________________________________________________________________________________________________________________________________
+
+STEP 23 — Create and Connect Report Page Tooltips in Power BI
+Objective
+
+Create an interactive tooltip page that displays additional information when users hover their mouse over a chart or data point.
+
+1. Create a New Tooltip Page
+1. Open Power BI Desktop.
+2. Click the + icon at the bottom to create a new report page.
+3. Rename the page to Customer Tooltip.
+4. Select the blank area of the page.
+5. Open the Format page pane.
+6. Expand Page information.
+7. Enable Allow use as tooltip.
+8. Expand Canvas settings.
+9. Set Type to Tooltip.
+Your page is now configured as a tooltip page.
+
+2. Add Tooltip Visuals
+Add the following visuals to your tooltip page:
+
+Visual		Field / Measure
+Card		Total Customers
+Card		Average Watch Hours
+Card		Average Rating
+Card		Average Sessions
+Card		Total Revenue
+
+You can also add a small chart to display additional customer information.
+
+Design suggestion: Use a dark background with red accents to match our Netflix dashboard.
+
+3. Connect Tooltip to a Chart
+Now we need to connect the tooltip page to our main dashboard.
+
+Follow these steps:
+
+1. Return to your main Netflix Dashboard page.
+2. Select the chart where you want the tooltip.
+3. Open the Format visual pane.
+4. Expand General → Tooltips.
+5. Enable Tooltips.
+6. Set Type to Report page.
+7. Under Page, select Customer Tooltip.
+Now hover your mouse over the chart's data points.
+
+Your custom tooltip page should appear!
+
+4. Connect Tooltip to Multiple Charts
+Repeat the same process for other charts.
+
+For example:
+
+Main Dashboard Visual			Tooltip Page
+Customers by Country			Customer Tooltip
+Customers by Subscription Plan		Customer Tooltip
+Popular Genres				Customer Tooltip
+Device Usage				Customer Tooltip
+Account Status				Customer Tooltip
+
+You can reuse the same tooltip page across multiple visuals.
+
+5. Test the Tooltip
+
+1. Return to the main dashboard.
+2. Hover over a country in the Customers by Country chart.
+3. Check whether the tooltip appears.
+4. Hover over another country.
+5. Verify that the tooltip values change according to the selected data point.
+
+6. Important Notes
+- Tooltip pages should have Allow use as tooltip enabled.
+- The tooltip page must be assigned to the main visual.
+- The tooltip should respond to the data point being hovered over.
+- If the tooltip does not appear, check the visual's Tooltip settings.
+- Keep the tooltip simple and readable.
+
+Expected Outcome
+After completing this step:
+
+- A separate tooltip page is created.
+- Additional customer information appears on hovering.
+- Tooltip pages are connected to dashboard charts.
+- Users can explore more information without opening another report page.
+
+One important distinction: Power BI also supports adding individual fields or measures to a visual's Tooltip field well. Our approach here uses a separate report page, which allows us to create a more detailed, customized tooltip.
+
+___________________________________________________________________________________________________________________________________________________________________________________________
+
+Netflix Data Analytics Project
+
+1. Project Overview
+The Netflix Data Analytics project is an end-to-end data analytics project designed to analyze customer behaviour, subscription plans, content preferences, viewing patterns, and customer engagement.
+
+The project uses Excel, Python, SQL, and Power BI to transform raw data into meaningful business insights.
+
+The interactive Power BI dashboard helps understand customer distribution, subscription performance, account status, content popularity, device preferences, and viewing behaviour.
+
+Project Workflow:
+
+Raw Dataset → Excel Exploration → Python Data Cleaning → SQL Analysis → Power BI Dashboard → Business Insights
+
+Tools & Technologies:
+
+- Microsoft Excel
+- Python
+- Pandas
+- NumPy
+- MySQL
+- SQL
+- Power BI
+- DAX
+
+2. Business Requirements
+The main objective is to understand customer behaviour and subscription performance through data analysis.
+
+A. Customer Analysis
+1. Identify the total number of customers.
+2. Calculate active and cancelled customers.
+3. Analyze customer distribution across countries.
+4. Identify the most popular subscription plan.
+5. Understand customer distribution by subscription plan.
+
+B. Subscription & Revenue Analysis
+6. Calculate the total project revenue metric.
+7. Compare revenue across content types.
+8. Analyze customer distribution across subscription plans.
+
+C. Content Analysis
+9. Identify the most popular genres.
+10. Analyze Movies vs TV Shows.
+11. Identify the most-watched titles.
+
+D. Engagement Analysis
+12. Calculate average customer watch hours.
+13. Analyze monthly sessions by subscription plan.
+14. Identify the most commonly used streaming devices.
+15. Analyze customer engagement and viewing behaviour.
+
+E. Interactive Dashboard Requirements
+16. Create KPI cards for important business metrics.
+17. Add interactive slicers for filtering dashboard data.
+18. Create charts for customer, subscription, content, and engagement analysis.
+19. Add a geographical map for country analysis.
+20. Create interactive tooltips to display additional information.
+
+3. Key Performance Indicators (KPIs)
+The following KPIs are displayed in the Power BI dashboard.
+
+KPI			Dashboard Result
+Total Customers		975
+Active Customers	691
+Total Revenue*		7,127,088
+Average Watch Hours	42.61
+Average Rating		3.75
+
+Total Revenue represents the project-defined activity-weighted metric, not actual Netflix subscription revenue.
+
+4. Business Insights
+These insights are based on the dashboard screenshot with all slicers set to All.
+
+A. Customer Analysis
+1. Total Customer Base
+- The dataset contains 975 unique customers.
+- This provides the overall customer base for the analysis.
+
+2. Active Customer Analysis
+- 691 customers have active accounts.
+- Active customers represent approximately 70.87% of the total customer base.
+- This indicates that most customers in the dataset currently have active accounts.
+
+3. Account Status Analysis
+
+Account Status		Customers	Percentage
+Active			691		70.87%
+Cancelled		193		19.79%
+Paused			91		9.33%
+Total			975		100%
+
+
+Insight:
+
+Approximately 29.13% of customers have either cancelled or paused their accounts.
+
+This indicates an opportunity to improve customer retention and understand why customers discontinue or pause their subscriptions.
+
+B. Subscription Analysis
+4. Subscription Plan Distribution
+
+The dashboard compares Premium, Standard, and Basic subscription plans.
+
+Observations:
+- Premium has the highest customer count.
+- Standard and Basic have relatively similar customer counts.
+- All three subscription plans have a reasonably balanced distribution.
+Insight:
+
+Premium appears to be the most popular subscription plan in this dataset. Understanding the preferences of Premium customers could help identify opportunities for subscription growth.
+
+5. Monthly Sessions by Subscription Plan
+
+The dashboard shows that Premium has the highest total monthly sessions, followed by Standard and Basic.
+
+Insight:
+
+Premium customers contribute the highest total number of monthly sessions, suggesting stronger overall engagement from this subscription segment.
+
+C. Revenue Analysis
+6. Revenue Analysis
+
+The dashboard displays a total calculated revenue metric of 7,127,088.
+
+The revenue visualization compares Movies and TV Shows:
+- TV Shows contribute approximately 52.56%.
+- Movies contribute approximately 47.44%.
+Insight:
+
+TV Shows account for a slightly larger share of the calculated revenue metric than Movies.
+
+This could indicate an opportunity to study the relationship between content preferences and customer engagement.
+
+Important metric limitation: Our Customer_Revenue was calculated as:
+
+Monthly_Fee × Monthly_Sessions
+
+Therefore, this metric is activity-weighted and should not be interpreted as actual subscription revenue.
+
+D. Content Analysis
+7. Popular Genre Analysis
+
+The dashboard identifies the following leading genres:
+1. Romance
+2. Thriller
+3. Sci-Fi
+4. Drama
+5. Comedy
+6. Action
+7. Crime
+8. Documentary
+9. Horror
+10. Animation
+
+Insight:
+
+Romance and Thriller appear among the leading genres in the dataset.
+
+Content preferences can help businesses understand audience interests and plan content recommendations.
+
+8. Movie vs TV Show Analysis
+
+The dashboard shows:
+- TV Shows: 52.56%
+- Movies: 47.44%
+Insight:
+
+TV Shows represent a slightly higher share than Movies in the displayed revenue-based visualization.
+
+9. Top 10 Titles Analysis
+
+The dashboard identifies the following leading titles:
+1. Wednesday
+2. You
+3. Peaky Blinders
+4. Sex Education
+5. The Umbrella Academy
+6. The Crown
+7. Squid Game
+8. The Witcher
+9. The Queen's Gambit
+10. Stranger Things
+
+Insight:
+
+These titles have the highest representation in the displayed customer-count analysis.
+
+This information can help understand content preferences and identify popular titles among customers.
+
+E. Device Analysis
+10. Device Usage Analysis
+
+The dashboard displays the following device distribution:
+
+Device			Customers	Percentage
+Gaming Console		213		21.85%
+Smart TV		211		21.64%
+Tablet			196		20.10%
+Laptop			182		18.67%
+Mobile			169		17.33%
+Unknown			4		0.41%
+
+
+Insight:
+- Gaming Consoles have the highest customer count.
+- Smart TVs are a close second.
+- Tablets also represent a significant share.
+- Mobile devices have the lowest count among the five identified devices.
+This suggests that customers access streaming content through different types of devices, with gaming consoles and Smart TVs leading in this dataset.
+
+F. Customer Engagement Analysis
+
+11. Average Watch Hours
+- Average Watch Hours: 42.61.
+Insight:
+
+Customers watch approximately 42.61 hours of content on average, indicating the overall viewing activity represented in the dataset.
+
+12. Average Rating
+- Average Rating: 3.75.
+
+Insight:
+
+The average rating is 3.75, providing an overall indication of the ratings recorded in the dataset.
+
+13. Watch Hours by Subscription Plan
+
+The dashboard compares viewing hours across Premium, Standard, and Basic plans.
+
+Premium and Standard show relatively similar viewing activity, while Basic has a slightly lower total.
+
+Insight:
+
+The viewing patterns across subscription plans can help identify differences in customer engagement.
+
+5. Geographical Analysis
+The dashboard includes a geographical map using the Country field.
+
+Business Objective:
+- Understand the geographical distribution of customers.
+- Identify countries represented in the customer dataset.
+- Explore customer distribution across different regions.
+
+Insight:
+
+The geographical map provides a visual overview of the countries represented in the dataset.
+
+For a stronger geographical analysis, the map can be enhanced with country-level customer counts and a Top 10 Countries chart.
+
+6. Business Recommendations
+Based on the dashboard findings, the following recommendations can be considered.
+
+Area			Recommendation
+Customer Retention	Investigate why customers cancel or pause their accounts.
+Subscription Growth	Study Premium customer preferences to identify opportunities for plan upgrades.
+Content Strategy	Analyze popular genres to understand customer content preferences.
+Content Engagement	Study the performance of leading titles and their relationship with watch hours.
+Device Experience	Optimize the streaming experience for Gaming Consoles and Smart TVs.
+Customer Engagement	Identify customers with low viewing activity and explore ways to improve engagement.
+Geographical Growth	Analyze countries with lower customer representation to identify potential growth opportunities.
+Revenue Analysis	Use actual billing records to calculate accurate subscription revenue.
+
+7. Project Conclusion
+The Netflix Data Analytics project successfully demonstrates an end-to-end data analytics workflow using Excel, Python, SQL, and Power BI.
+
+The project began with raw dataset exploration and data quality checks in Excel. Python was used for data cleaning, handling missing values, removing duplicates, standardizing data, and creating new analytical features.
+
+The cleaned dataset was then imported into MySQL, where SQL queries were used to perform business analysis and extract meaningful information.
+
+Finally, Power BI was used to develop an interactive dashboard containing KPI cards, charts, geographical analysis, slicers, and report-page tooltips.
+
+The dashboard provides insights into customer distribution, subscription preferences, account status, content popularity, device usage, and customer engagement.
+
+Overall, this project demonstrates how raw data can be transformed into meaningful business insights that support data-driven decision-making.
+
+8. Technical Requirements
+These are the tools and software required to reproduce the project.
+
+Tool			Purpose
+Microsoft Excel		Raw data exploration
+Python			Data cleaning and feature engineering
+Pandas			Data manipulation
+NumPy			Numerical operations
+Jupyter Notebook	Python development environment
+MySQL Server		Database management
+MySQL Workbench		SQL query execution
+SQLAlchemy		Python–MySQL connection
+PyMySQL			MySQL database connectivity
+Power BI Desktop	Dashboard development
+DAX			KPI calculations and analytical measures
+MySQL Connector/NET	Power BI–MySQL connectivity
+
+Python Libraries
+import pandas as pdimport numpy as np
+
+Additional packages:
+pip install openpyxl sqlalchemy pymysql
+
+System Requirements
+- Windows operating system.
+- Python installed.
+- Jupyter Notebook or JupyterLab.
+- MySQL Server and MySQL Workbench.
+- Power BI Desktop (64-bit recommended).
+- MySQL Connector/NET compatible with Power BI.
+
+9. Project Deliverables
+The final project includes:
+
+1. Raw Netflix dataset.
+2. Cleaned Netflix dataset.
+3. Python data-cleaning notebook.
+4. MySQL database and tables.
+5. SQL business analysis queries.
+6. Power BI dashboard.
+7. DAX measures table.
+8. Interactive dashboard slicers.
+9. Report-page tooltips.
+10. Business insights and project conclusion.
+
+10. Important Project Limitations
+Since this project uses a synthetic dataset, it is important to mention the following:
+
+1. The dataset does not contain actual Netflix customer records.
+2. The findings represent the synthetic dataset, not Netflix's actual business performance.
+3. The revenue calculation is a project-defined activity-weighted metric, not actual subscription revenue.
+4. Customer counts should use distinct Customer_ID values wherever the analysis concerns unique customers.
+5. Content popularity is based on the available records and should not automatically be interpreted as actual streaming views.
+
+11. Final Project Summary
+
+Category		Details
+Project Name		Netflix Data Analytics
+Domain			Entertainment & Streaming Analytics
+Project Type		End-to-End Data Analytics
+Dataset			Synthetic Netflix Customer Dataset
+Total Customers		975
+Active Customers	691
+Tools			Excel, Python, SQL, Power BI
+Programming Language	Python, SQL, DAX
+Dashboard		Interactive Power BI Dashboard
+Key Focus		Customer, Subscription, Revenue, Content & Engagement Analysis
+_______________________________________________________________________________________________________________________________________________________________________________________
+
+							
+
+
+						Done END-TO-END Data Analytics Project
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
